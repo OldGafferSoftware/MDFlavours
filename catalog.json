@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
- "version": 5,
- "generated": "2026-11-12",
- "count": 141,
+ "version": 6,
+ "generated": "2026-12-16",
+ "count": 142,
  "license": "CC BY-SA 4.0",
  "attribution": "https://github.com/OldGafferSoftware/MDFlavours#attribution",
  "flavours": [
@@ -2088,6 +2088,22 @@
    "update": null,
    "sourceURL": "https://www.mediainfoline.com/brand/pepsico-india-launches-mountain-dew-ice-welcoming-summer-season",
    "changed": null,
+   "discontinued": false
+  },
+  {
+   "id": "mountain-dew-baja-berry-sol",
+   "name": "Baja Berry Sol",
+   "notes": "A Baja Blast spinoff mixing berry and guava with lime, launched in the US at the end of 2026.",
+   "status": "current",
+   "markets": [
+    "US"
+   ],
+   "availability": null,
+   "zeroSugar": true,
+   "since": "2026",
+   "update": "New Baja flavour now on US shelves, with Zero Sugar",
+   "sourceURL": "https://sporked.com/article/the-next-new-mountain-dew-is-here-before-the-end-of-the-year/",
+   "changed": "2026-12-16",
    "discontinued": false
   }
  ]
