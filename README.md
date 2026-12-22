@@ -8,7 +8,7 @@ App help: [Support](SUPPORT.md) · [Privacy policy](PRIVACY.md) · [Report a pro
 - `version.json`: a small file the app checks first, so it only downloads the catalog when it changed
 - `scripts/validate.py`: run before every commit; checks the rules below and writes `version.json`
 
-The app reads these through raw GitHub links:
+App versions 0.x read these through raw GitHub links (keep them working; people may stay on 0.x):
 
 ```
 https://raw.githubusercontent.com/OldGafferSoftware/MDFlavours/main/version.json
@@ -16,6 +16,8 @@ https://raw.githubusercontent.com/OldGafferSoftware/MDFlavours/main/catalog.json
 ```
 
 The catalog is refreshed each morning by a scheduled task. Each update is one commit, so the history is a record of every change.
+
+From app version 1.1, the app reads the catalog from CloudKit instead. When `catalog.json` changes on `main`, the workflow `.github/workflows/publish-cloudkit.yml` runs `scripts/publish_cloudkit.py`, which copies the catalog to CloudKit and sends update alerts through Apple Push. It does nothing until the repo variable `CLOUDKIT_ENVIRONMENTS` is set. To resend alerts for the current catalog, run the workflow by hand with "Send update alerts again" ticked. Try `python3 scripts/publish_cloudkit.py --previous OLD.json --dry-run` to see the alert text.
 
 ## Format
 

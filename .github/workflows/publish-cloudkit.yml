@@ -1,0 +1,51 @@
+# Publishes catalog.json to CloudKit for Dew Tracker 1.1+ and sends update alerts.
+# Does nothing until the CLOUDKIT_ENVIRONMENTS variable is set (Settings > Secrets and variables > Actions).
+name: Publish to CloudKit
+
+on:
+  push:
+    branches: [main]
+    paths: [catalog.json]
+  workflow_dispatch:
+    inputs:
+      send_alerts:
+        description: Send update alerts again for the current catalog
+        type: boolean
+        default: false
+
+concurrency:
+  group: publish-cloudkit
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    if: ${{ vars.CLOUDKIT_ENVIRONMENTS != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "httpx[http2]==0.28.1" "pyjwt[crypto]==2.10.1" "cryptography==44.0.0"
+      - name: Previous catalog
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          ref="$BEFORE"
+          if [ -z "$ref" ] || [ "$ref" = "0000000000000000000000000000000000000000" ]; then ref="HEAD~1"; fi
+          git show "$ref:catalog.json" > "$RUNNER_TEMP/previous.json" || : > "$RUNNER_TEMP/previous.json"
+      - name: Publish and send alerts
+        env:
+          CLOUDKIT_ENVIRONMENTS: ${{ vars.CLOUDKIT_ENVIRONMENTS }}
+          CLOUDKIT_KEY_ID: ${{ secrets.CLOUDKIT_KEY_ID }}
+          CLOUDKIT_PRIVATE_KEY: ${{ secrets.CLOUDKIT_PRIVATE_KEY }}
+          APNS_KEY_ID: ${{ secrets.APNS_KEY_ID }}
+          APNS_PRIVATE_KEY: ${{ secrets.APNS_PRIVATE_KEY }}
+          APNS_TEAM_ID: D3235769G5
+          SEND_ALERTS: ${{ inputs.send_alerts && '--send-alerts' || '' }}
+        run: python3 scripts/publish_cloudkit.py --previous "$RUNNER_TEMP/previous.json" $SEND_ALERTS
