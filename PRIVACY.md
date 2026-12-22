@@ -1,6 +1,6 @@
 # Dew Tracker privacy policy
 
-*Last updated: October 13, 2026*
+*Last updated: December 22, 2026 (for version 1.1)*
 
 Dew Tracker is an iPhone app made by Old Gaffer Software ("we"). This policy explains what the app does with information about you. In short: **we don't collect any personal information.** What you record stays on your iPhone.
 
@@ -20,11 +20,20 @@ You can turn this off at any time in the app under **Settings → Location**, or
 
 ## Flavour list updates
 
-To check for a newer flavour list, the app downloads two public files from GitHub (owned by GitHub, Inc.). The app sends nothing about you or your list. Like any website, GitHub's servers receive standard connection information, such as your IP address, to deliver the files. GitHub handles that under the [GitHub privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement). You can turn off automatic checks in the app under **Settings → Flavour updates**.
+From version 1.1, the app reads the newer flavour list from Apple's iCloud (CloudKit). Earlier versions download two public files from GitHub (owned by GitHub, Inc.). Either way, the app sends nothing about you or your list. Like any website, Apple's and GitHub's servers receive standard connection information, such as your IP address, to deliver the files. Apple handles that under [Apple's privacy policy](https://www.apple.com/legal/privacy/) and GitHub under the [GitHub privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement). You can turn off automatic checks in the app under **Settings → Flavour list**.
+
+## Subscription
+
+Flavour list updates are a yearly subscription in version 1.1, bought and managed through Apple. Apple handles payment; we never see your name, Apple Account or payment details. The app asks Apple only whether you have the subscription, or bought the app before it became free.
+
+## Update alerts (optional)
+
+If you turn on alerts, iOS gives the app a push token: a random code that lets Apple deliver notifications to this app on your iPhone. The app saves that token, the kind of alert to send (what changed, or an offer to subscribe) and the subscription price shown in your country in Apple's iCloud (CloudKit), under your iCloud account. Only your iPhone and our publishing script can read it; it isn't linked to your name or email, and it can't be used to identify you. The token is used only to send flavour list alerts through Apple's push service. Turning alerts off in **Settings → Alerts** deletes it.
 
 ## What we don't do
 
 - No analytics, advertising or tracking
+- No servers of our own: alerts and the flavour list go through Apple's iCloud and push services
 - No third-party SDKs that collect data
 - No selling or sharing of personal information
 
