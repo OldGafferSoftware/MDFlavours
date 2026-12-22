@@ -25,10 +25,10 @@ jobs:
     if: ${{ vars.CLOUDKIT_ENVIRONMENTS != '' }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - run: pip install "httpx[http2]==0.28.1" "pyjwt[crypto]==2.10.1" "cryptography==44.0.0"

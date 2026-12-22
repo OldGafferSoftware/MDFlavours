@@ -28,7 +28,7 @@ Flavour list updates are a yearly subscription in version 1.1, bought and manage
 
 ## Update alerts (optional)
 
-If you turn on alerts, iOS gives the app a push token: a random code that lets Apple deliver notifications to this app on your iPhone. The app saves that token, the kind of alert to send (what changed, or an offer to subscribe) and the subscription price shown in your country in Apple's iCloud (CloudKit), under your iCloud account. Only your iPhone and our publishing script can read it; it isn't linked to your name or email, and it can't be used to identify you. The token is used only to send flavour list alerts through Apple's push service. Turning alerts off in **Settings → Alerts** deletes it.
+If you turn on alerts, iOS gives the app a push token: a random code that lets Apple deliver notifications to this app on your iPhone. The app saves that token, the kind of alert to send (what changed, or an offer to subscribe) and the subscription price shown in your country in Apple's iCloud (CloudKit), under your iCloud account. It isn't linked to your name or email, and it can't be used to identify you or to send you anything on its own: sending an alert also needs our private Apple key. The token is used only to send flavour list alerts through Apple's push service. Turning alerts off in **Settings → Alerts** deletes it.
 
 ## What we don't do
 
