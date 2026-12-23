@@ -43,6 +43,7 @@ jobs:
         env:
           CLOUDKIT_ENVIRONMENTS: ${{ vars.CLOUDKIT_ENVIRONMENTS }}
           CLOUDKIT_KEY_ID: ${{ secrets.CLOUDKIT_KEY_ID }}
+          CLOUDKIT_PRODUCTION_KEY_ID: ${{ secrets.CLOUDKIT_PRODUCTION_KEY_ID }}
           CLOUDKIT_PRIVATE_KEY: ${{ secrets.CLOUDKIT_PRIVATE_KEY }}
           APNS_KEY_ID: ${{ secrets.APNS_KEY_ID }}
           APNS_PRIVATE_KEY: ${{ secrets.APNS_PRIVATE_KEY }}
