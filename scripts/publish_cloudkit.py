@@ -10,6 +10,8 @@ Usage:
 Environment (GitHub Actions secrets and variables):
   CLOUDKIT_ENVIRONMENTS  "development", "production" or both, space-separated
   CLOUDKIT_KEY_ID        server-to-server key ID from CloudKit Console
+  CLOUDKIT_PRODUCTION_KEY_ID  optional: key ID of the same public key registered in the
+                         Production environment, if the console gives it a different ID
   CLOUDKIT_PRIVATE_KEY   that key's private key (PEM, EC prime256v1)
   APNS_KEY_ID            Apple Push key ID from the developer account (Keys)
   APNS_PRIVATE_KEY       that key's .p8 file contents
@@ -200,7 +202,10 @@ def main():
 
     with httpx.Client(http2=True, timeout=30) as client:
         for environment in environments:
-            cloudkit = CloudKit(environment, os.environ["CLOUDKIT_KEY_ID"], os.environ["CLOUDKIT_PRIVATE_KEY"], client)
+            key_id = os.environ["CLOUDKIT_KEY_ID"]
+            if environment == "production" and os.environ.get("CLOUDKIT_PRODUCTION_KEY_ID"):
+                key_id = os.environ["CLOUDKIT_PRODUCTION_KEY_ID"]
+            cloudkit = CloudKit(environment, key_id, os.environ["CLOUDKIT_PRIVATE_KEY"], client)
             cloudkit.publish_latest(catalog, text)
             print(f"Published to CloudKit {environment}.")
             if apns_auth:
