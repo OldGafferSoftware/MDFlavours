@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "version": 6,
- "generated": "2026-12-16",
+ "version": 7,
+ "generated": "2027-01-01",
  "count": 142,
  "license": "CC BY-SA 4.0",
  "attribution": "https://github.com/OldGafferSoftware/MDFlavours#attribution",
@@ -247,17 +247,17 @@
    "id": "mountain-dew-sweet-lightning",
    "name": "Sweet Lightning",
    "notes": "A peach variant exclusive to KFC restaurants from late March 2019.",
-   "status": "current",
+   "status": "retired",
    "markets": [
     "US"
    ],
    "availability": "KFC",
    "zeroSugar": false,
    "since": "2019",
-   "update": "Peach and honey",
-   "sourceURL": "https://en.wikipedia.org/wiki/List_of_Mountain_Dew_flavors_and_varieties",
-   "changed": null,
-   "discontinued": false
+   "update": "Left KFC at the end of 2026 as KFC switched to Coca-Cola",
+   "sourceURL": "https://www.thestreet.com/restaurants/pepsi-discontinues-kfc-fast-food-mountain-dew-soda-fans-cant-get-stores",
+   "changed": "2027-01-01",
+   "discontinued": true
   },
   {
    "id": "mountain-dew-maui-burst",
